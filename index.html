@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tasks</title>
+<title>My Tasks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -16,13 +16,15 @@
     --border: rgba(0,0,0,0.09);
     --border-hover: rgba(0,0,0,0.18);
     --text: #1A1814;
-    --text-muted: #8A8479;
-    --text-faint: #B8B4AC;
+    --text-muted: #78736A;
+    --text-faint: #ABA69D;
     --accent: #2D5A3D;
     --accent-light: #EAF2EC;
     --accent-text: #1D3D28;
     --danger: #C0392B;
     --danger-light: #FDECEA;
+    --warn: #D4750A;
+    --warn-light: #FEF3E2;
     --note-bg: #FAFAF7;
     --p-high: #C0392B;
     --p-high-bg: #FDECEA;
@@ -31,22 +33,24 @@
     --p-low: #2D5A3D;
     --p-low-bg: #EAF2EC;
     --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-    --shadow-lg: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 6px 20px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
     --radius: 12px;
     --radius-sm: 8px;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141210; --surface: #1E1C18; --surface2: #252320;
-      --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.16);
-      --text: #EDE9E0; --text-muted: #7A7670; --text-faint: #4A4740;
-      --accent: #4A8C60; --accent-light: #1A2E20; --accent-text: #7DC495;
-      --danger: #E05A4A; --danger-light: #2A1510; --note-bg: #19170F;
-      --p-high: #E05A4A; --p-high-bg: #2A1510;
-      --p-med: #E09A3A; --p-med-bg: #2A1F0A;
+      --bg: #141210; --surface: #1E1C18; --surface2: #262420;
+      --border: rgba(255,255,255,0.09); --border-hover: rgba(255,255,255,0.18);
+      --text: #EDE9E0; --text-muted: #9A958C; --text-faint: #646058;
+      --accent: #4A8C60; --accent-light: #1A2E20; --accent-text: #85CEA0;
+      --danger: #E05A4A; --danger-light: #2E1612;
+      --warn: #E09A3A; --warn-light: #2C200C;
+      --note-bg: #191713;
+      --p-high: #E05A4A; --p-high-bg: #2E1612;
+      --p-med: #E09A3A; --p-med-bg: #2C200C;
       --p-low: #4A8C60; --p-low-bg: #1A2E20;
-      --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-lg: 0 4px 16px rgba(0,0,0,0.4);
+      --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-lg: 0 8px 24px rgba(0,0,0,0.45);
     }
   }
 
@@ -55,36 +59,49 @@
     background: var(--bg); color: var(--text);
     min-height: 100vh; display: flex;
     flex-direction: column; align-items: center;
-    padding: 3rem 1rem 6rem;
+    padding: 2.5rem 1rem 6rem;
   }
 
-  .page { width: 100%; max-width: 600px; animation: fadeUp 0.5s ease both; }
+  .page { width: 100%; max-width: 650px; animation: fadeUp 0.45s ease both; }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
+    from { opacity: 0; transform: translateY(14px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
   /* Header */
-  .header { margin-bottom: 2rem; }
+  .header { margin-bottom: 1.5rem; }
   .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
 
   .title-block h1 {
     font-family: 'Instrument Serif', serif;
-    font-size: 2.8rem; font-weight: 400; line-height: 1.1; letter-spacing: -0.5px;
+    font-size: 2.8rem; font-weight: 400; line-height: 1.08; letter-spacing: -0.5px;
   }
   .title-block h1 em { font-style: italic; color: var(--accent); }
   .date-line { font-size: 13px; font-weight: 300; color: var(--text-muted); margin-top: 6px; }
 
-  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-top: 6px; }
+  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; margin-top: 4px; }
+  .header-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
   .stats-pill {
     display: flex; align-items: center; gap: 6px;
     background: var(--accent-light); color: var(--accent-text);
-    font-size: 13px; font-weight: 500;
-    padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+    font-size: 12.5px; font-weight: 500;
+    padding: 6px 12px; border-radius: 999px; white-space: nowrap;
   }
   .stats-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  .remind-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+    font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 500;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .remind-pill:hover { border-color: var(--border-hover); background: var(--surface2); }
+  .remind-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+  .remind-pill.configured .dot { background: var(--accent); }
 
   .sync-status { font-size: 11px; color: var(--text-faint); display: flex; align-items: center; gap: 5px; }
   .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-faint); transition: background 0.3s; }
@@ -93,27 +110,62 @@
   .sync-dot.error   { background: var(--danger); }
   @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
 
-  .progress-wrap { margin-top: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .progress-wrap { margin-top: 1.1rem; display: flex; align-items: center; gap: 10px; }
   .progress-track { flex: 1; height: 3px; background: var(--border); border-radius: 999px; overflow: hidden; }
   .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
-  .progress-label { font-size: 12px; color: var(--text-faint); min-width: 40px; text-align: right; }
+  .progress-label { font-size: 12px; color: var(--text-faint); min-width: 38px; text-align: right; }
+
+  /* Daily Focus / Reminder Banner */
+  .focus-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .focus-banner.visible { display: flex; }
+  .focus-banner.urgent { border-left-color: var(--danger); }
+  .focus-banner-left { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 200px; }
+  .focus-title { font-size: 14px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .focus-sub { font-size: 12.5px; color: var(--text-muted); font-weight: 300; }
+  .focus-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .focus-btn {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500; padding: 6px 11px;
+    border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s;
+  }
+  .focus-btn:hover { border-color: var(--border-hover); background: var(--accent-light); color: var(--accent-text); }
+  .focus-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .focus-btn.primary:hover { opacity: 0.9; color: #fff; }
 
   /* Search bar */
   .search-bar {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); box-shadow: var(--shadow);
-    padding: 11px 16px; display: flex; align-items: center;
+    padding: 10px 14px; display: flex; align-items: center;
     gap: 10px; margin-bottom: 10px;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .search-bar:focus-within { border-color: var(--border-hover); box-shadow: var(--shadow-lg); }
-  .search-icon { width: 16px; height: 16px; color: var(--text-faint); flex-shrink: 0; }
+  .search-icon { width: 15px; height: 15px; color: var(--text-faint); flex-shrink: 0; }
   #search-input {
     flex: 1; border: none; background: transparent;
-    font-family: 'DM Sans', sans-serif; font-size: 14px;
-    font-weight: 300; color: var(--text); outline: none;
+    font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+    font-weight: 400; color: var(--text); outline: none;
   }
-  #search-input::placeholder { color: var(--text-faint); }
+  #search-input::placeholder { color: var(--text-faint); font-weight: 300; }
+  .kbd-hint {
+    font-size: 10.5px; color: var(--text-faint); border: 1px solid var(--border);
+    border-radius: 5px; padding: 1px 6px; user-select: none;
+  }
   .search-clear {
     background: none; border: none; cursor: pointer;
     color: var(--text-faint); font-size: 18px; line-height: 1;
@@ -122,56 +174,72 @@
   .search-clear:hover { color: var(--text); }
   .search-clear.visible { display: block; }
 
-  /* Input */
+  /* Add Task Composer */
   .input-card {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); box-shadow: var(--shadow);
-    padding: 14px 16px; display: flex; align-items: center;
-    gap: 10px; margin-bottom: 1rem;
+    margin-bottom: 1.1rem; overflow: hidden;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .input-card:focus-within { border-color: var(--border-hover); box-shadow: var(--shadow-lg); }
 
-  .add-icon { width: 22px; height: 22px; flex-shrink: 0; color: var(--text-faint); }
+  .composer-top {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 15px 10px;
+  }
+  .add-icon { width: 21px; height: 21px; flex-shrink: 0; color: var(--accent); }
 
   #todo-input {
     flex: 1; border: none; background: transparent;
     font-family: 'DM Sans', sans-serif; font-size: 15px;
-    font-weight: 300; color: var(--text); outline: none;
+    font-weight: 400; color: var(--text); outline: none; min-width: 0;
   }
-  #todo-input::placeholder { color: var(--text-faint); }
-
-  /* Priority selector in input */
-  .priority-select {
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    background: var(--surface2); color: var(--text-muted);
-    font-family: 'DM Sans', sans-serif; font-size: 12px;
-    padding: 5px 8px; outline: none; cursor: pointer;
-    transition: border-color 0.15s;
-  }
-  .priority-select:focus { border-color: var(--border-hover); }
+  #todo-input::placeholder { color: var(--text-faint); font-weight: 300; }
 
   .add-btn {
     background: var(--accent); color: #fff; border: none;
-    border-radius: var(--radius-sm); padding: 7px 16px;
+    border-radius: var(--radius-sm); padding: 8px 16px;
     font-family: 'DM Sans', sans-serif; font-size: 13px;
     font-weight: 500; cursor: pointer; transition: opacity 0.15s, transform 0.1s;
+    white-space: nowrap;
   }
-  .add-btn:hover { opacity: 0.88; }
+  .add-btn:hover { opacity: 0.9; }
   .add-btn:active { transform: scale(0.97); }
 
-  /* Tag input row */
-  .tag-input-row {
-    display: flex; align-items: center; gap: 8px;
-    padding: 0 16px 12px; flex-wrap: wrap;
+  .composer-meta {
+    display: flex; align-items: center; gap: 7px;
+    padding: 8px 15px 11px; flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    background: var(--note-bg);
   }
-  .tag-input-label { font-size: 11px; color: var(--text-faint); white-space: nowrap; }
+
+  .quick-chip {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 11.5px;
+    color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+  }
+  .quick-chip:hover { border-color: var(--border-hover); color: var(--text); }
+  .quick-chip.active { background: var(--accent-light); border-color: var(--accent); color: var(--accent-text); font-weight: 500; }
+
+  .meta-input {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif; font-size: 11.5px;
+    padding: 4px 8px; outline: none; cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .meta-input:focus { border-color: var(--border-hover); color: var(--text); }
+
+  .tag-inline-wrap {
+    display: flex; align-items: center; gap: 5px; flex: 1; min-width: 130px;
+  }
   #new-tag-input {
     border: none; background: transparent; outline: none;
     font-family: 'DM Sans', sans-serif; font-size: 12px;
-    color: var(--text); font-weight: 300; min-width: 80px; flex: 1;
+    color: var(--text); font-weight: 400; min-width: 85px; flex: 1;
   }
-  #new-tag-input::placeholder { color: var(--text-faint); }
+  #new-tag-input::placeholder { color: var(--text-faint); font-weight: 300; }
 
   .pending-tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .pending-tag {
@@ -181,17 +249,30 @@
   }
   .pending-tag button { background: none; border: none; cursor: pointer; color: var(--accent-text); font-size: 13px; line-height: 1; padding: 0; }
 
-  /* Toolbar */
-  .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; gap: 8px; flex-wrap: wrap; }
-  .filters { display: flex; gap: 4px; }
+  /* Smart Views Toolbar */
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem; gap: 8px; flex-wrap: wrap;
+  }
+  .filters { display: flex; gap: 4px; flex-wrap: wrap; }
   .filter-btn {
     background: transparent; border: 1px solid transparent;
-    border-radius: 999px; padding: 5px 14px;
-    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    border-radius: 999px; padding: 5px 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 12.5px;
     color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 5px;
   }
-  .filter-btn:hover { color: var(--text); }
-  .filter-btn.active { background: var(--surface); border-color: var(--border-hover); color: var(--text); box-shadow: var(--shadow); font-weight: 500; }
+  .filter-btn:hover { color: var(--text); background: var(--surface2); }
+  .filter-btn.active {
+    background: var(--surface); border-color: var(--border-hover);
+    color: var(--text); box-shadow: var(--shadow); font-weight: 500;
+  }
+  .filter-count {
+    font-size: 10.5px; padding: 0 6px; border-radius: 999px;
+    background: var(--surface2); color: var(--text-muted); font-weight: 600;
+  }
+  .filter-count.danger { background: var(--danger-light); color: var(--danger); }
+  .filter-count.accent { background: var(--accent-light); color: var(--accent-text); }
 
   /* Active tag filter chips */
   .active-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
@@ -205,13 +286,16 @@
 
   /* Section labels */
   .section-label {
-    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--text-faint);
-    padding: 0 4px; margin-bottom: 8px; margin-top: 1.5rem;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-muted);
+    padding: 0 4px; margin-bottom: 8px; margin-top: 1.35rem;
+    display: flex; align-items: center; gap: 6px;
   }
+  .section-label.overdue-label { color: var(--danger); }
+  .section-label.today-label { color: var(--accent); }
 
   /* Todo list */
-  .todo-list { display: flex; flex-direction: column; gap: 6px; }
+  .todo-list { display: flex; flex-direction: column; gap: 7px; }
 
   .todo-item {
     background: var(--surface); border: 1px solid var(--border);
@@ -219,12 +303,13 @@
     overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s;
     animation: slideIn 0.2s ease both;
   }
-  @keyframes slideIn { from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes slideIn { from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)} }
   .todo-item:hover { border-color: var(--border-hover); box-shadow: var(--shadow-lg); }
   .todo-item.done { opacity: 0.55; }
-  .todo-item.pinned { border-color: rgba(45,90,61,0.3); }
+  .todo-item.pinned { border-color: rgba(45,90,61,0.35); }
+  .todo-item.overdue:not(.done) { border-left: 3px solid var(--danger); }
 
-  .todo-main { padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; }
+  .todo-main { padding: 12px 14px; display: flex; align-items: flex-start; gap: 11px; }
 
   .check-btn {
     width: 22px; height: 22px; border-radius: 50%; margin-top: 1px;
@@ -239,27 +324,34 @@
 
   .todo-body { flex: 1; min-width: 0; }
 
-  .todo-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+  .todo-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+  .pin-indicator { font-size: 11px; }
 
-  /* Priority dot */
-  .p-dot {
-    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-  }
-  .p-dot.high { background: var(--p-high); }
-  .p-dot.medium { background: var(--p-med); }
-  .p-dot.low { background: var(--p-low); }
-
-  /* Pin icon */
-  .pin-indicator {
-    font-size: 10px; color: var(--accent); opacity: 0.7;
-  }
-
-  .todo-text { font-size: 14.5px; line-height: 1.4; color: var(--text); }
+  .todo-text { font-size: 14.5px; line-height: 1.4; color: var(--text); word-break: break-word; }
   .todo-item.done .todo-text { text-decoration: line-through; color: var(--text-faint); }
 
-  .todo-meta { font-size: 11.5px; color: var(--text-faint); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .todo-meta {
+    font-size: 11.5px; color: var(--text-faint); margin-top: 5px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
 
-  /* Tag chips on tasks */
+  /* Due / Reminder Badges */
+  .due-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface2); color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .due-badge.overdue { background: var(--danger-light); color: var(--danger); border-color: rgba(192,57,43,0.25); font-weight: 600; }
+  .due-badge.today { background: var(--accent-light); color: var(--accent-text); border-color: rgba(45,90,61,0.25); font-weight: 600; }
+  .due-badge.upcoming { background: var(--warn-light); color: var(--warn); border-color: rgba(212,117,10,0.2); }
+
+  .repeat-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 10.5px; color: var(--text-muted); background: var(--surface2);
+    padding: 1px 7px; border-radius: 999px;
+  }
+
   .tag-chip {
     display: inline-flex; align-items: center;
     background: var(--surface2); color: var(--text-muted);
@@ -273,9 +365,18 @@
     display: inline-flex; align-items: center; gap: 3px;
     font-size: 11px; color: var(--accent-text);
     background: var(--accent-light); padding: 1px 7px; border-radius: 999px;
+    cursor: pointer;
   }
 
-  .todo-actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.15s; flex-shrink: 0; margin-top: 1px; }
+  .p-badge {
+    font-size: 10px; font-weight: 600; padding: 1.5px 7px; border-radius: 999px;
+    letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .p-badge.high { background: var(--p-high-bg); color: var(--p-high); }
+  .p-badge.medium { background: var(--p-med-bg); color: var(--p-med); }
+  .p-badge.low { background: var(--p-low-bg); color: var(--p-low); }
+
+  .todo-actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.15s; flex-shrink: 0; }
   .todo-item:hover .todo-actions { opacity: 1; }
 
   .action-btn {
@@ -284,28 +385,45 @@
     display: flex; align-items: center; justify-content: center;
     color: var(--text-faint); transition: all 0.15s; font-size: 13px;
   }
-  .action-btn.pin-btn:hover { background: var(--accent-light); color: var(--accent); }
-  .action-btn.pin-btn.active { color: var(--accent); }
-  .action-btn.note-btn:hover { background: var(--accent-light); color: var(--accent); }
-  .action-btn.note-btn.active { color: var(--accent); }
+  .action-btn:hover { background: var(--surface2); color: var(--text); }
+  .action-btn.active { color: var(--accent); background: var(--accent-light); }
   .action-btn.del-btn:hover { background: var(--danger-light); color: var(--danger); }
 
-  /* Priority badge on task */
-  .p-badge {
-    font-size: 10px; font-weight: 500; padding: 1px 7px; border-radius: 999px;
-    letter-spacing: 0.03em;
+  /* Task Schedule / Snooze Panel & Note Panel */
+  .sub-panel {
+    border-top: 1px solid var(--border); background: var(--note-bg);
+    padding: 12px 15px 14px; display: none;
   }
-  .p-badge.high { background: var(--p-high-bg); color: var(--p-high); }
-  .p-badge.medium { background: var(--p-med-bg); color: var(--p-med); }
-  .p-badge.low { background: var(--p-low-bg); color: var(--p-low); }
+  .sub-panel.open { display: block; }
+  .panel-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
 
-  /* Note panel */
-  .note-panel { border-top: 1px solid var(--border); background: var(--note-bg); padding: 12px 16px 14px; display: none; }
-  .note-panel.open { display: block; }
-  .note-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 8px; }
+  .snooze-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .snooze-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 10px; font-size: 11.5px;
+    font-family: 'DM Sans', sans-serif; color: var(--text); cursor: pointer;
+    transition: all 0.15s;
+  }
+  .snooze-btn:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent-text); }
+
+  .schedule-grid {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+
+  .edit-title-input {
+    width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+    padding: 7px 10px; margin-bottom: 10px; outline: none;
+  }
+  .edit-title-input:focus { border-color: var(--border-hover); }
 
   .note-textarea {
-    width: 100%; min-height: 80px; max-height: 300px;
+    width: 100%; min-height: 78px; max-height: 280px;
     border: 1px solid var(--border); border-radius: var(--radius-sm);
     background: var(--surface); color: var(--text);
     font-family: 'DM Sans', sans-serif; font-size: 13.5px;
@@ -313,28 +431,26 @@
     resize: vertical; outline: none; transition: border-color 0.2s;
   }
   .note-textarea:focus { border-color: var(--border-hover); }
-  .note-textarea::placeholder { color: var(--text-faint); }
-
-  .note-view { font-size: 13.5px; font-weight: 300; line-height: 1.7; color: var(--text-muted); white-space: pre-wrap; word-break: break-word; }
+  .note-view { font-size: 13.5px; font-weight: 300; line-height: 1.65; color: var(--text-muted); white-space: pre-wrap; word-break: break-word; }
   .note-view a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
-  .note-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  .panel-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
   .btn-save {
     background: var(--accent); color: #fff; border: none;
-    border-radius: var(--radius-sm); padding: 5px 14px;
+    border-radius: var(--radius-sm); padding: 6px 14px;
     font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer;
   }
-  .btn-save:hover { opacity: 0.85; }
-  .btn-edit {
+  .btn-save:hover { opacity: 0.88; }
+  .btn-secondary {
     background: transparent; color: var(--text-muted);
     border: 1px solid var(--border); border-radius: var(--radius-sm);
-    padding: 5px 14px; font-family: 'DM Sans', sans-serif; font-size: 12px; cursor: pointer;
+    padding: 6px 12px; font-family: 'DM Sans', sans-serif; font-size: 12px; cursor: pointer;
   }
-  .btn-edit:hover { border-color: var(--border-hover); color: var(--text); }
+  .btn-secondary:hover { border-color: var(--border-hover); color: var(--text); }
 
   /* Empty */
   .empty { text-align: center; padding: 3rem 1rem; color: var(--text-faint); }
-  .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+  .empty-icon { font-size: 2.2rem; margin-bottom: 0.6rem; display: block; }
   .empty p { font-size: 14px; font-weight: 300; }
 
   /* Footer */
@@ -350,11 +466,82 @@
   }
   .clear-btn:hover { background: var(--danger-light); color: var(--danger); }
 
+  /* Modal (Email Reminder Settings) */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(3px); z-index: 90;
+    display: none; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: var(--shadow-lg);
+    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    padding: 22px 24px; animation: fadeUp 0.2s ease both;
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-header h2 { font-family: 'Instrument Serif', serif; font-size: 1.75rem; font-weight: 400; }
+  .modal-close { background: none; border: none; font-size: 22px; color: var(--text-muted); cursor: pointer; line-height: 1; }
+
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .form-help { font-size: 11.5px; color: var(--text-muted); line-height: 1.45; margin-top: 4px; }
+  .form-input, .form-select {
+    width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg); color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+    padding: 9px 11px; outline: none;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--accent); background: var(--surface); }
+
+  .provider-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .provider-tab {
+    flex: 1; padding: 8px 10px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bg);
+    color: var(--text-muted); font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px; font-weight: 500; cursor: pointer; text-align: center;
+  }
+  .provider-tab.active {
+    background: var(--accent-light); border-color: var(--accent); color: var(--accent-text);
+  }
+
+  .code-snippet-box {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 12px;
+    font-family: monospace; font-size: 11.5px; color: var(--text);
+    white-space: pre-wrap; margin-top: 6px; position: relative;
+  }
+  .copy-mini-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 3px 8px; font-size: 11px;
+    cursor: pointer; color: var(--text); float: right;
+  }
+
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 0; border-top: 1px solid var(--border); gap: 12px;
+  }
+  .toggle-row label { font-size: 13px; color: var(--text); cursor: pointer; }
+  .toggle-row span { display: block; font-size: 11.5px; color: var(--text-muted); }
+
+  .status-box {
+    padding: 10px 12px; border-radius: var(--radius-sm);
+    font-size: 12.5px; margin-top: 10px; display: none;
+  }
+  .status-box.ok { display: block; background: var(--accent-light); color: var(--accent-text); }
+  .status-box.err { display: block; background: var(--danger-light); color: var(--danger); }
+
+  .modal-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
   /* Loading */
   .loading-overlay {
     position: fixed; inset: 0; background: var(--bg);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 12px; z-index: 100; transition: opacity 0.4s;
+    gap: 12px; z-index: 100; transition: opacity 0.35s;
   }
   .loading-overlay.hidden { opacity: 0; pointer-events: none; }
   .spinner {
@@ -365,13 +552,23 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .loading-overlay p { font-size: 13px; color: var(--text-faint); font-weight: 300; }
 
-  /* Search highlight */
-  mark { background: rgba(45,90,61,0.15); color: inherit; border-radius: 2px; padding: 0 1px; }
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 22px; right: 22px; z-index: 120;
+    background: var(--text); color: var(--bg);
+    padding: 10px 16px; border-radius: 10px; font-size: 13px;
+    box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(10px);
+    pointer-events: none; transition: all 0.25s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
 
-  @media (max-width: 480px) {
-    body { padding: 2rem 1rem 4rem; }
+  mark { background: rgba(45,90,61,0.18); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+  @media (max-width: 520px) {
+    body { padding: 1.75rem 0.85rem 4rem; }
     .title-block h1 { font-size: 2.2rem; }
     .todo-actions { opacity: 1; }
+    .kbd-hint { display: none; }
   }
 </style>
 </head>
@@ -382,6 +579,8 @@
   <p>Loading your tasks…</p>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <div class="page">
   <header class="header">
     <div class="header-top">
@@ -390,9 +589,15 @@
         <div class="date-line" id="date-line"></div>
       </div>
       <div class="header-right">
-        <div class="stats-pill">
-          <span class="stats-dot"></span>
-          <span id="stats-text">0 remaining</span>
+        <div class="header-pills">
+          <button class="remind-pill" id="remind-pill" onclick="openSettingsModal()" title="Configure email reminders to kabir.rao@gmail.com">
+            <span class="dot" id="remind-dot"></span>
+            <span id="remind-pill-label">Email Reminders</span>
+          </button>
+          <div class="stats-pill">
+            <span class="stats-dot"></span>
+            <span id="stats-text">0 remaining</span>
+          </div>
         </div>
         <div class="sync-status">
           <span class="sync-dot" id="sync-dot"></span>
@@ -406,43 +611,83 @@
     </div>
   </header>
 
+  <!-- Morning / Overdue Focus Banner -->
+  <div class="focus-banner" id="focus-banner">
+    <div class="focus-banner-left">
+      <div class="focus-title" id="focus-title"></div>
+      <div class="focus-sub" id="focus-sub"></div>
+    </div>
+    <div class="focus-actions">
+      <button class="focus-btn" id="focus-reschedule-btn" onclick="moveOverdueToToday()" style="display:none;">Move overdue → Today</button>
+      <button class="focus-btn primary" onclick="sendDigestNow(this)">Email summary now</button>
+    </div>
+  </div>
+
   <!-- Search -->
   <div class="search-bar">
     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
     </svg>
-    <input type="text" id="search-input" placeholder="Search tasks and notes…" oninput="onSearch()" autocomplete="off" />
+    <input type="text" id="search-input" placeholder="Search tasks, tags, or notes…" oninput="onSearch()" autocomplete="off" />
+    <span class="kbd-hint">/</span>
     <button class="search-clear" id="search-clear" onclick="clearSearch()">×</button>
   </div>
 
-  <!-- Add task -->
-  <div class="input-card" style="flex-direction: column; align-items: stretch; gap: 0; padding: 0;">
-    <div style="display:flex; align-items:center; gap:10px; padding: 14px 16px 10px;">
-      <svg class="add-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Add task composer -->
+  <div class="input-card">
+    <div class="composer-top">
+      <svg class="add-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
       </svg>
-      <input type="text" id="todo-input" placeholder="Add a new task…" maxlength="200" autocomplete="off" />
-      <select class="priority-select" id="new-priority">
-        <option value="">— priority</option>
+      <input type="text" id="todo-input" placeholder="What do you need to remember? (press N to focus)" maxlength="240" autocomplete="off" />
+      <button class="add-btn" onclick="addTodo()">Add Task</button>
+    </div>
+    <div class="composer-meta">
+      <button type="button" class="quick-chip" id="chip-today" onclick="setQuickDue('today')">Today</button>
+      <button type="button" class="quick-chip" id="chip-tomorrow" onclick="setQuickDue('tomorrow')">Tomorrow</button>
+      <input type="date" class="meta-input" id="new-due-date" onchange="syncQuickChips()" title="Due date" />
+      <input type="time" class="meta-input" id="new-due-time" title="Reminder time (optional)" />
+      <select class="meta-input" id="new-repeat" title="Repeat">
+        <option value="">No repeat</option>
+        <option value="daily">↻ Daily</option>
+        <option value="weekdays">↻ Weekdays</option>
+        <option value="weekly">↻ Weekly</option>
+        <option value="monthly">↻ Monthly</option>
+      </select>
+      <select class="meta-input" id="new-priority" title="Priority">
+        <option value="">Priority</option>
         <option value="high">🔴 High</option>
         <option value="medium">🟡 Medium</option>
         <option value="low">🟢 Low</option>
       </select>
-      <button class="add-btn" onclick="addTodo()">Add</button>
-    </div>
-    <div class="tag-input-row">
-      <span class="tag-input-label">Tags:</span>
-      <div class="pending-tags" id="pending-tags"></div>
-      <input type="text" id="new-tag-input" placeholder="add tag, press Enter…" maxlength="30" />
+      <div class="tag-inline-wrap">
+        <div class="pending-tags" id="pending-tags"></div>
+        <input type="text" id="new-tag-input" placeholder="+ tag (Enter)" maxlength="25" />
+      </div>
     </div>
   </div>
 
-  <!-- Toolbar -->
+  <!-- Smart Views Toolbar -->
   <div class="toolbar">
-    <div class="filters">
-      <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
-      <button class="filter-btn" onclick="setFilter('active',this)">Active</button>
-      <button class="filter-btn" onclick="setFilter('done',this)">Done</button>
+    <div class="filters" id="filter-tabs">
+      <button class="filter-btn active" data-filter="focus" onclick="setFilter('focus')">
+        Focus <span class="filter-count accent" id="cnt-focus">0</span>
+      </button>
+      <button class="filter-btn" data-filter="all" onclick="setFilter('all')">
+        All <span class="filter-count" id="cnt-all">0</span>
+      </button>
+      <button class="filter-btn" data-filter="today" onclick="setFilter('today')">
+        Today <span class="filter-count" id="cnt-today">0</span>
+      </button>
+      <button class="filter-btn" data-filter="overdue" onclick="setFilter('overdue')">
+        Overdue <span class="filter-count danger" id="cnt-overdue" style="display:none;">0</span>
+      </button>
+      <button class="filter-btn" data-filter="upcoming" onclick="setFilter('upcoming')">
+        Upcoming <span class="filter-count" id="cnt-upcoming">0</span>
+      </button>
+      <button class="filter-btn" data-filter="done" onclick="setFilter('done')">
+        Done
+      </button>
     </div>
   </div>
 
@@ -457,32 +702,277 @@
   </div>
 </div>
 
+<!-- Email Reminders Settings Modal -->
+<div class="modal-backdrop" id="settings-modal" onclick="if(event.target===this)closeSettingsModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Email Reminders</h2>
+      <button class="modal-close" onclick="closeSettingsModal()">×</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Send Reminders To</label>
+      <input type="email" class="form-input" id="set-email" value="kabir.rao@gmail.com" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">How should emails be sent?</label>
+      <div class="provider-tabs">
+        <button type="button" class="provider-tab active" id="tab-apps-script" onclick="selectProvider('apps_script')">
+          Gmail Relay (Free, No Signup)
+        </button>
+        <button type="button" class="provider-tab" id="tab-resend" onclick="selectProvider('resend')">
+          Resend API Key
+        </button>
+      </div>
+
+      <!-- Option A: Google Apps Script -->
+      <div id="pane-apps-script">
+        <input type="url" class="form-input" id="set-webhook" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div class="form-help">
+          Sends directly from your own Google account to <strong>kabir.rao@gmail.com</strong> (free, 30-second one-time setup):
+          <details style="margin-top:6px;">
+            <summary style="cursor:pointer; color:var(--accent); font-weight:500;">Show 3-step Google Apps Script snippet</summary>
+            <ol style="padding-left:18px; margin-top:6px; line-height:1.6;">
+              <li>Open <a href="https://script.new" target="_blank" rel="noopener" style="color:var(--accent);">script.new</a> while signed into Gmail.</li>
+              <li>Paste the 6-line script below, click <strong>Deploy → New deployment → Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).</li>
+              <li>Copy the Web App URL and paste it above.</li>
+            </ol>
+            <div class="code-snippet-box"><button type="button" class="copy-mini-btn" onclick="copyAppsScript(this)">Copy</button>function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  MailApp.sendEmail({ to: d.to, subject: d.subject, htmlBody: d.html, body: d.text });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Option B: Resend -->
+      <div id="pane-resend" style="display:none;">
+        <input type="password" class="form-input" id="set-resend-key" placeholder="re_xxxxxxxxxxxxxxxxx" />
+        <div class="form-help">
+          Create a free account at <a href="https://resend.com" target="_blank" rel="noopener" style="color:var(--accent);">resend.com</a> with <strong>kabir.rao@gmail.com</strong> and paste your API key. Free tier sends up to 100 emails/day with zero domain setup needed.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group" style="display:flex; gap:10px;">
+      <div style="flex:1;">
+        <label class="form-label">Morning Digest Time</label>
+        <select class="form-select" id="set-digest-hour">
+          <option value="6">6:00 AM</option>
+          <option value="7">7:00 AM</option>
+          <option value="8">8:00 AM</option>
+          <option value="9" selected>9:00 AM</option>
+          <option value="10">10:00 AM</option>
+          <option value="11">11:00 AM</option>
+        </select>
+      </div>
+      <div style="flex:1;">
+        <label class="form-label">Timezone</label>
+        <input type="text" class="form-input" id="set-tz" value="Asia/Kolkata" />
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <label for="set-daily-enabled">
+        Daily Morning Brief
+        <span>Emails your overdue, due-today &amp; pinned tasks every morning</span>
+      </label>
+      <input type="checkbox" id="set-daily-enabled" checked />
+    </div>
+
+    <div class="toggle-row">
+      <label for="set-due-enabled">
+        Specific Due-Time &amp; Snooze Alerts
+        <span>Emails you when a task's reminder time arrives</span>
+      </label>
+      <input type="checkbox" id="set-due-enabled" checked />
+    </div>
+
+    <div class="toggle-row">
+      <label for="set-browser-notif">
+        Browser Desktop Notifications
+        <span>Also pop up a system alert when this page is open</span>
+      </label>
+      <button type="button" class="btn-secondary" id="btn-browser-perm" onclick="enableBrowserNotifications()">Enable</button>
+    </div>
+
+    <div class="status-box" id="settings-status"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" onclick="sendTestEmail(this)">Send Test Email</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-secondary" onclick="closeSettingsModal()">Cancel</button>
+        <button type="button" class="btn-save" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
   let todos = [];
-  let filter = 'all';
+  let filter = 'focus';
   let nextId = 1;
   let openNotes = {};
   let editingNotes = {};
+  let openSchedule = {};
   let saveTimer = null;
   let searchQuery = '';
   let pendingTags = [];
   let activeTagFilters = [];
+  let browserNotifiedIds = new Set();
 
+  let reminderSettings = {
+    email: 'kabir.rao@gmail.com',
+    provider: 'apps_script',
+    hasWebhookUrl: false,
+    webhookUrlMasked: '',
+    hasResendApiKey: false,
+    resendApiKeyMasked: '',
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata',
+    dailyDigestEnabled: true,
+    dailyDigestHour: 9,
+    dueAlertsEnabled: true
+  };
+
+  // ── Date & Time Helpers ───────────────────────────────────
+  function todayLocalStr(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function computeRemindAt(dueDate, dueTime) {
+    if (!dueDate || !dueTime) return null;
+    const dt = new Date(`${dueDate}T${dueTime}:00`);
+    return isNaN(dt.getTime()) ? null : dt.getTime();
+  }
+
+  function formatFriendlyDue(t) {
+    const today = todayLocalStr(0);
+    const tomorrow = todayLocalStr(1);
+
+    if (!t.dueDate && !t.remindAt) return null;
+
+    let label = '';
+    let state = 'upcoming';
+
+    if (t.dueDate) {
+      if (t.dueDate < today) {
+        const diffDays = Math.round((new Date(today) - new Date(t.dueDate)) / 86400000);
+        label = diffDays === 1 ? 'Yesterday' : `${diffDays}d overdue`;
+        state = 'overdue';
+      } else if (t.dueDate === today) {
+        label = 'Today';
+        state = 'today';
+      } else if (t.dueDate === tomorrow) {
+        label = 'Tomorrow';
+        state = 'upcoming';
+      } else {
+        const dt = new Date(t.dueDate + 'T00:00:00');
+        label = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        state = 'upcoming';
+      }
+      if (t.dueTime) {
+        label += ` · ${t.dueTime}`;
+        const ts = computeRemindAt(t.dueDate, t.dueTime);
+        if (ts && ts < Date.now() && !t.done) state = 'overdue';
+      }
+    } else if (t.remindAt) {
+      const dt = new Date(t.remindAt);
+      label = 'Snoozed · ' + dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state = t.remindAt < Date.now() ? 'overdue' : 'today';
+    }
+
+    return { label, state };
+  }
+
+  function nextRepeatDate(currentDueDate, repeat) {
+    const baseStr = currentDueDate && currentDueDate >= todayLocalStr(0) ? currentDueDate : todayLocalStr(0);
+    const d = new Date(baseStr + 'T00:00:00');
+    if (repeat === 'daily') {
+      d.setDate(d.getDate() + 1);
+    } else if (repeat === 'weekdays') {
+      do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6);
+    } else if (repeat === 'weekly') {
+      d.setDate(d.getDate() + 7);
+    } else if (repeat === 'monthly') {
+      d.setMonth(d.getMonth() + 1);
+    } else {
+      return null;
+    }
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  // ── Init UI Events ────────────────────────────────────────
   document.getElementById('date-line').textContent = new Date().toLocaleDateString('en-US', {
     weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
   });
 
-  document.getElementById('todo-input').addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
+  document.getElementById('todo-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addTodo();
+  });
+
   document.getElementById('new-tag-input').addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ',') {
       e.preventDefault();
-      const val = e.target.value.trim().replace(/,/g,'').toLowerCase();
+      const val = e.target.value.trim().replace(/,/g, '').toLowerCase();
       if (val && !pendingTags.includes(val)) { pendingTags.push(val); renderPendingTags(); }
       e.target.value = '';
     }
   });
 
-  // ── Sync ──────────────────────────────────────────────────
+  // Global keyboard shortcuts: 'n' for new task, '/' for search
+  document.addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+      if (e.key === 'Escape') e.target.blur();
+      return;
+    }
+    if (e.key === 'n' || e.key === 'N') {
+      e.preventDefault();
+      document.getElementById('todo-input').focus();
+    } else if (e.key === '/') {
+      e.preventDefault();
+      document.getElementById('search-input').focus();
+    }
+  });
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 3000);
+  }
+
+  // ── Quick Due Chips ───────────────────────────────────────
+  function setQuickDue(which) {
+    const dateEl = document.getElementById('new-due-date');
+    const target = which === 'today' ? todayLocalStr(0) : todayLocalStr(1);
+    if (dateEl.value === target) {
+      dateEl.value = '';
+    } else {
+      dateEl.value = target;
+    }
+    syncQuickChips();
+  }
+
+  function syncQuickChips() {
+    const val = document.getElementById('new-due-date').value;
+    document.getElementById('chip-today').classList.toggle('active', val === todayLocalStr(0));
+    document.getElementById('chip-tomorrow').classList.toggle('active', val === todayLocalStr(1));
+  }
+
+  // ── Sync Tasks & Settings ─────────────────────────────────
   function setSyncStatus(state, label) {
     document.getElementById('sync-dot').className = 'sync-dot ' + state;
     document.getElementById('sync-label').textContent = label;
@@ -491,11 +981,23 @@
   async function loadFromCloud() {
     try {
       setSyncStatus('syncing', 'loading…');
-      const res = await fetch('/api/tasks');
-      if (!res.ok) throw new Error();
-      const data = await res.json();
+      const [tasksRes, settingsRes] = await Promise.all([
+        fetch('/api/tasks'),
+        fetch('/api/settings').catch(() => null)
+      ]);
+
+      if (!tasksRes.ok) throw new Error();
+      const data = await tasksRes.json();
       todos = data.tasks || [];
       nextId = todos.length ? Math.max(...todos.map(t => t.id)) + 1 : 1;
+
+      if (settingsRes && settingsRes.ok) {
+        const sData = await settingsRes.json();
+        if (sData.settings) {
+          reminderSettings = { ...reminderSettings, ...sData.settings };
+          updateRemindPill();
+        }
+      }
       setSyncStatus('synced', 'synced');
     } catch {
       setSyncStatus('error', 'offline — saved locally');
@@ -524,14 +1026,184 @@
 
   function scheduleSave() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveToCloud, 800);
+    saveTimer = setTimeout(saveToCloud, 600);
   }
 
-  // ── Search ────────────────────────────────────────────────
+  // ── Email Settings Modal ──────────────────────────────────
+  function updateRemindPill() {
+    const configured = reminderSettings.hasWebhookUrl || reminderSettings.hasResendApiKey;
+    const pill = document.getElementById('remind-pill');
+    const lbl = document.getElementById('remind-pill-label');
+    pill.classList.toggle('configured', configured);
+    lbl.textContent = configured ? `Reminders: ${reminderSettings.email}` : 'Setup Email Reminders';
+  }
+
+  function selectProvider(p) {
+    reminderSettings.provider = p;
+    document.getElementById('tab-apps-script').classList.toggle('active', p === 'apps_script');
+    document.getElementById('tab-resend').classList.toggle('active', p === 'resend');
+    document.getElementById('pane-apps-script').style.display = p === 'apps_script' ? 'block' : 'none';
+    document.getElementById('pane-resend').style.display = p === 'resend' ? 'block' : 'none';
+  }
+
+  function openSettingsModal() {
+    document.getElementById('set-email').value = reminderSettings.email || 'kabir.rao@gmail.com';
+    selectProvider(reminderSettings.provider || 'apps_script');
+    document.getElementById('set-webhook').value = reminderSettings.webhookUrlMasked || '';
+    document.getElementById('set-resend-key').value = reminderSettings.resendApiKeyMasked || '';
+    document.getElementById('set-digest-hour').value = String(reminderSettings.dailyDigestHour ?? 9);
+    document.getElementById('set-tz').value = reminderSettings.timezone || 'Asia/Kolkata';
+    document.getElementById('set-daily-enabled').checked = reminderSettings.dailyDigestEnabled !== false;
+    document.getElementById('set-due-enabled').checked = reminderSettings.dueAlertsEnabled !== false;
+    updateBrowserPermButton();
+
+    const st = document.getElementById('settings-status');
+    st.className = 'status-box';
+    if (reminderSettings.lastError) {
+      st.className = 'status-box err';
+      st.textContent = 'Last delivery issue: ' + reminderSettings.lastError;
+    } else if (reminderSettings.lastSentAt) {
+      st.className = 'status-box ok';
+      st.textContent = 'Last email sent ' + timeAgo(reminderSettings.lastSentAt) + ' to ' + reminderSettings.email;
+    }
+
+    document.getElementById('settings-modal').classList.add('open');
+  }
+
+  function closeSettingsModal() {
+    document.getElementById('settings-modal').classList.remove('open');
+  }
+
+  function copyAppsScript(btn) {
+    const code = `function doPost(e) {\n  const d = JSON.parse(e.postData.contents);\n  MailApp.sendEmail({ to: d.to, subject: d.subject, htmlBody: d.html, body: d.text });\n  return ContentService.createTextOutput(JSON.stringify({ ok: true }))\n    .setMimeType(ContentService.MimeType.JSON);\n}`;
+    navigator.clipboard.writeText(code);
+    btn.textContent = 'Copied!';
+    setTimeout(() => (btn.textContent = 'Copy'), 1800);
+  }
+
+  async function saveSettings(silent = false) {
+    const payload = {
+      email: document.getElementById('set-email').value.trim() || 'kabir.rao@gmail.com',
+      provider: reminderSettings.provider,
+      webhookUrl: document.getElementById('set-webhook').value.trim(),
+      resendApiKey: document.getElementById('set-resend-key').value.trim(),
+      dailyDigestHour: parseInt(document.getElementById('set-digest-hour').value, 10),
+      timezone: document.getElementById('set-tz').value.trim() || 'Asia/Kolkata',
+      dailyDigestEnabled: document.getElementById('set-daily-enabled').checked,
+      dueAlertsEnabled: document.getElementById('set-due-enabled').checked
+    };
+
+    const st = document.getElementById('settings-status');
+    try {
+      const res = await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Could not save settings');
+      const fresh = await fetch('/api/settings').then(r => r.json());
+      if (fresh.settings) reminderSettings = { ...reminderSettings, ...fresh.settings };
+      updateRemindPill();
+      if (!silent) {
+        closeSettingsModal();
+        showToast('Reminder settings saved');
+      }
+      return true;
+    } catch (err) {
+      st.className = 'status-box err';
+      st.textContent = err.message;
+      return false;
+    }
+  }
+
+  async function sendTestEmail(btn) {
+    const orig = btn.textContent;
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    const st = document.getElementById('settings-status');
+    st.className = 'status-box';
+
+    await saveSettings(true);
+
+    try {
+      const res = await fetch('/api/remind', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'test' })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to send test email');
+      st.className = 'status-box ok';
+      st.textContent = `Test email sent to ${data.to}! Check your inbox.`;
+    } catch (err) {
+      st.className = 'status-box err';
+      st.textContent = err.message;
+    } finally {
+      btn.textContent = orig;
+      btn.disabled = false;
+    }
+  }
+
+  async function sendDigestNow(btn) {
+    if (!reminderSettings.hasWebhookUrl && !reminderSettings.hasResendApiKey) {
+      openSettingsModal();
+      return;
+    }
+    const orig = btn.textContent;
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/remind', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'digest_now' })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Failed');
+      showToast(`Task summary emailed to ${data.to}`);
+    } catch (err) {
+      showToast(err.message);
+      openSettingsModal();
+    } finally {
+      btn.textContent = orig;
+      btn.disabled = false;
+    }
+  }
+
+  // ── Browser Desktop Notifications (Bonus local alert) ─────
+  function updateBrowserPermButton() {
+    const btn = document.getElementById('btn-browser-perm');
+    if (!('Notification' in window)) {
+      btn.textContent = 'Unsupported';
+      btn.disabled = true;
+    } else if (Notification.permission === 'granted') {
+      btn.textContent = 'Enabled ✓';
+      btn.disabled = true;
+    }
+  }
+
+  async function enableBrowserNotifications() {
+    if (!('Notification' in window)) return;
+    const perm = await Notification.requestPermission();
+    updateBrowserPermButton();
+    if (perm === 'granted') showToast('Browser notifications enabled');
+  }
+
+  setInterval(() => {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const now = Date.now();
+    todos.forEach(t => {
+      if (!t.done && t.remindAt && now >= t.remindAt && now - t.remindAt < 3600000 && !browserNotifiedIds.has(t.id + ':' + t.remindAt)) {
+        browserNotifiedIds.add(t.id + ':' + t.remindAt);
+        new Notification('⏰ Task Reminder', { body: t.text });
+      }
+    });
+  }, 30000);
+
+  // ── Search & Tag Filters ──────────────────────────────────
   function onSearch() {
     searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-    const clearBtn = document.getElementById('search-clear');
-    clearBtn.classList.toggle('visible', searchQuery.length > 0);
+    document.getElementById('search-clear').classList.toggle('visible', searchQuery.length > 0);
     render();
   }
 
@@ -552,14 +1224,13 @@
   function highlight(text) {
     if (!searchQuery) return esc(text);
     const escaped = esc(text);
-    const q = esc(searchQuery);
+    const q = esc(searchQuery).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return escaped.replace(new RegExp(`(${q})`, 'gi'), '<mark>$1</mark>');
   }
 
-  // ── Tags ──────────────────────────────────────────────────
   function renderPendingTags() {
     document.getElementById('pending-tags').innerHTML = pendingTags.map(t =>
-      `<span class="pending-tag">${esc(t)}<button onclick="removePendingTag('${esc(t)}')">×</button></span>`
+      `<span class="pending-tag">#${esc(t)}<button type="button" onclick="removePendingTag('${esc(t)}')">×</button></span>`
     ).join('');
   }
 
@@ -582,24 +1253,46 @@
     return activeTagFilters.every(f => t.tags && t.tags.includes(f));
   }
 
-  // ── Task operations ───────────────────────────────────────
+  // ── Task Operations ───────────────────────────────────────
   function addTodo() {
     const input = document.getElementById('todo-input');
     const text = input.value.trim();
     if (!text) return input.focus();
+
     const priority = document.getElementById('new-priority').value;
+    const dueDate = document.getElementById('new-due-date').value || null;
+    const dueTime = document.getElementById('new-due-time').value || null;
+    const repeat = document.getElementById('new-repeat').value || null;
+
     const tagInput = document.getElementById('new-tag-input').value.trim().toLowerCase();
     if (tagInput && !pendingTags.includes(tagInput)) pendingTags.push(tagInput);
-    document.getElementById('new-tag-input').value = '';
+
+    const effectiveDate = dueDate || (dueTime ? todayLocalStr(0) : null);
+    const remindAt = computeRemindAt(effectiveDate, dueTime);
 
     todos.unshift({
-      id: nextId++, text, done: false, note: '',
-      created: Date.now(), priority: priority || null,
-      tags: [...pendingTags], pinned: false
+      id: nextId++,
+      text,
+      done: false,
+      note: '',
+      created: Date.now(),
+      priority: priority || null,
+      tags: [...pendingTags],
+      pinned: false,
+      dueDate: effectiveDate,
+      dueTime: dueTime,
+      remindAt: remindAt,
+      remindedAt: null,
+      repeat: repeat
     });
 
     input.value = '';
     document.getElementById('new-priority').value = '';
+    document.getElementById('new-due-date').value = '';
+    document.getElementById('new-due-time').value = '';
+    document.getElementById('new-repeat').value = '';
+    document.getElementById('new-tag-input').value = '';
+    syncQuickChips();
     pendingTags = [];
     renderPendingTags();
     scheduleSave();
@@ -609,38 +1302,167 @@
 
   function toggle(id) {
     const t = todos.find(t => t.id === id);
-    if (t) { t.done = !t.done; t.completedAt = t.done ? Date.now() : null; }
-    scheduleSave(); render();
+    if (!t) return;
+
+    if (!t.done && t.repeat) {
+      // Complete recurring occurrence by advancing to next due date and logging completion toast
+      const nextDate = nextRepeatDate(t.dueDate, t.repeat);
+      if (nextDate) {
+        t.dueDate = nextDate;
+        t.remindAt = computeRemindAt(nextDate, t.dueTime);
+        t.remindedAt = null;
+        showToast(`Completed! Next occurrence scheduled for ${nextDate}`);
+        scheduleSave();
+        render();
+        return;
+      }
+    }
+
+    t.done = !t.done;
+    t.completedAt = t.done ? Date.now() : null;
+    scheduleSave();
+    render();
   }
 
   function togglePin(id) {
     const t = todos.find(t => t.id === id);
     if (t) t.pinned = !t.pinned;
-    scheduleSave(); render();
+    scheduleSave();
+    render();
   }
 
   function remove(id) {
     todos = todos.filter(t => t.id !== id);
-    delete openNotes[id]; delete editingNotes[id];
-    scheduleSave(); render();
+    delete openNotes[id];
+    delete editingNotes[id];
+    delete openSchedule[id];
+    scheduleSave();
+    render();
   }
 
   function clearDone() {
-    todos.filter(t => t.done).forEach(t => { delete openNotes[t.id]; delete editingNotes[t.id]; });
+    todos.filter(t => t.done).forEach(t => {
+      delete openNotes[t.id];
+      delete editingNotes[t.id];
+      delete openSchedule[t.id];
+    });
     todos = todos.filter(t => !t.done);
-    scheduleSave(); render();
+    scheduleSave();
+    render();
   }
 
-  function setFilter(f, btn) {
+  function moveOverdueToToday() {
+    const today = todayLocalStr(0);
+    let count = 0;
+    todos.forEach(t => {
+      if (!t.done && t.dueDate && t.dueDate < today) {
+        t.dueDate = today;
+        t.remindAt = computeRemindAt(today, t.dueTime);
+        t.remindedAt = null;
+        count++;
+      }
+    });
+    if (count) {
+      scheduleSave();
+      render();
+      showToast(`Moved ${count} overdue task${count > 1 ? 's' : ''} to Today`);
+    }
+  }
+
+  // ── Schedule & Snooze Panel ───────────────────────────────
+  function toggleSchedulePanel(id) {
+    openSchedule[id] = !openSchedule[id];
+    if (openSchedule[id]) openNotes[id] = false;
+    render();
+  }
+
+  function snoozeTask(id, preset) {
+    const t = todos.find(t => t.id === id);
+    if (!t) return;
+
+    const now = new Date();
+    if (preset === '1h') {
+      const target = new Date(now.getTime() + 3600000);
+      const yyyy = target.getFullYear();
+      const mm = String(target.getMonth() + 1).padStart(2, '0');
+      const dd = String(target.getDate()).padStart(2, '0');
+      const hh = String(target.getHours()).padStart(2, '0');
+      const min = String(target.getMinutes()).padStart(2, '0');
+      t.dueDate = `${yyyy}-${mm}-${dd}`;
+      t.dueTime = `${hh}:${min}`;
+      t.remindAt = target.getTime();
+      t.remindedAt = null;
+      showToast('Snoozed for 1 hour');
+    } else if (preset === 'evening') {
+      const today = todayLocalStr(0);
+      t.dueDate = today;
+      t.dueTime = '18:00';
+      t.remindAt = computeRemindAt(today, '18:00');
+      t.remindedAt = null;
+      showToast('Scheduled for 6:00 PM today');
+    } else if (preset === 'tomorrow9') {
+      const tom = todayLocalStr(1);
+      t.dueDate = tom;
+      t.dueTime = '09:00';
+      t.remindAt = computeRemindAt(tom, '09:00');
+      t.remindedAt = null;
+      showToast('Snoozed until tomorrow 9:00 AM');
+    } else if (preset === 'nextweek') {
+      const nw = todayLocalStr(7);
+      t.dueDate = nw;
+      t.dueTime = t.dueTime || '09:00';
+      t.remindAt = computeRemindAt(nw, t.dueTime);
+      t.remindedAt = null;
+      showToast('Scheduled for next week');
+    } else if (preset === 'clear') {
+      t.dueDate = null;
+      t.dueTime = null;
+      t.remindAt = null;
+      t.remindedAt = null;
+      t.repeat = null;
+      showToast('Cleared due date & reminder');
+    }
+
+    openSchedule[id] = false;
+    scheduleSave();
+    render();
+  }
+
+  function saveTaskDetails(id) {
+    const t = todos.find(t => t.id === id);
+    if (!t) return;
+    const titleEl = document.getElementById(`edit-title-${id}`);
+    const dateEl = document.getElementById(`edit-date-${id}`);
+    const timeEl = document.getElementById(`edit-time-${id}`);
+    const prioEl = document.getElementById(`edit-prio-${id}`);
+    const repEl = document.getElementById(`edit-rep-${id}`);
+
+    if (titleEl && titleEl.value.trim()) t.text = titleEl.value.trim();
+    t.dueDate = dateEl.value || (timeEl.value ? todayLocalStr(0) : null);
+    t.dueTime = timeEl.value || null;
+    t.priority = prioEl.value || null;
+    t.repeat = repEl.value || null;
+    t.remindAt = computeRemindAt(t.dueDate, t.dueTime);
+    t.remindedAt = null;
+
+    openSchedule[id] = false;
+    scheduleSave();
+    render();
+    showToast('Task updated');
+  }
+
+  function setFilter(f) {
     filter = f;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('#filter-tabs .filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === f);
+    });
     render();
   }
 
   // ── Notes ─────────────────────────────────────────────────
   function toggleNote(id) {
     openNotes[id] = !openNotes[id];
+    if (openNotes[id]) openSchedule[id] = false;
     if (!openNotes[id]) delete editingNotes[id];
     else { const t = todos.find(t => t.id === id); if (t && !t.note) editingNotes[id] = true; }
     render();
@@ -661,19 +1483,19 @@
     const t = todos.find(t => t.id === id);
     if (t && ta) t.note = ta.value.trim();
     delete editingNotes[id];
-    scheduleSave(); render();
+    scheduleSave();
+    render();
   }
 
   function noteKey(e, id) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) saveNote(id); }
 
   // ── Helpers ───────────────────────────────────────────────
   function linkify(text) {
-    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-      .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+    return esc(text).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
   }
 
   function esc(s) {
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
   function timeAgo(ts) {
@@ -685,54 +1507,121 @@
     return Math.floor(d/86400) + 'd ago';
   }
 
+  function sortTasks(list) {
+    const prioWeight = { high: 3, medium: 2, low: 1 };
+    return [...list].sort((a, b) => {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      const ad = a.dueDate || '9999-99-99';
+      const bd = b.dueDate || '9999-99-99';
+      if (ad !== bd) return ad.localeCompare(bd);
+      const at = a.dueTime || '99:99';
+      const bt = b.dueTime || '99:99';
+      if (at !== bt) return at.localeCompare(bt);
+      const ap = prioWeight[a.priority] || 0;
+      const bp = prioWeight[b.priority] || 0;
+      if (ap !== bp) return bp - ap;
+      return (b.created || 0) - (a.created || 0);
+    });
+  }
+
   // ── Render ────────────────────────────────────────────────
   function itemHtml(t) {
-    const isOpen = !!openNotes[t.id];
-    const isEditing = !!editingNotes[t.id];
+    const isNoteOpen = !!openNotes[t.id];
+    const isNoteEditing = !!editingNotes[t.id];
+    const isSchedOpen = !!openSchedule[t.id];
     const hasNote = !!t.note;
     const priority = t.priority || null;
     const tags = t.tags || [];
     const pinned = !!t.pinned;
+    const dueInfo = formatFriendlyDue(t);
+    const isOverdue = !t.done && dueInfo && dueInfo.state === 'overdue';
 
     const meta = t.done
       ? (t.completedAt ? 'Completed ' + timeAgo(t.completedAt) : 'Completed')
       : (t.created ? 'Added ' + timeAgo(t.created) : '');
 
-    const pBadge = priority
-      ? `<span class="p-badge ${priority}">${priority}</span>` : '';
+    const pBadge = priority ? `<span class="p-badge ${priority}">${priority}</span>` : '';
+
+    const dueBadge = dueInfo
+      ? `<span class="due-badge ${t.done ? '' : dueInfo.state}" onclick="toggleSchedulePanel(${t.id})" style="cursor:pointer;" title="Click to snooze or reschedule">
+           ⏰ ${esc(dueInfo.label)}
+         </span>`
+      : '';
+
+    const repeatBadge = t.repeat
+      ? `<span class="repeat-badge" title="Repeats ${esc(t.repeat)}">↻ ${esc(t.repeat)}</span>`
+      : '';
 
     const tagChips = tags.map(tag =>
       `<span class="tag-chip" onclick="toggleTagFilter('${esc(tag)}')">#${esc(tag)}</span>`
     ).join('');
 
     const noteBadge = hasNote
-      ? `<span class="note-badge">
-          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-          </svg>note</span>` : '';
+      ? `<span class="note-badge" onclick="toggleNote(${t.id})">note</span>`
+      : '';
 
     const pinIcon = pinned ? `<span class="pin-indicator">📌</span>` : '';
 
+    let schedulePanel = '';
+    if (isSchedOpen) {
+      schedulePanel = `
+        <div class="sub-panel open">
+          <div class="panel-label">
+            <span>Edit &amp; Reminder Schedule</span>
+          </div>
+          <input type="text" class="edit-title-input" id="edit-title-${t.id}" value="${esc(t.text)}" />
+          <div class="snooze-row">
+            <span style="font-size:11.5px; color:var(--text-muted);">Quick Snooze:</span>
+            <button type="button" class="snooze-btn" onclick="snoozeTask(${t.id}, '1h')">+1 hour</button>
+            <button type="button" class="snooze-btn" onclick="snoozeTask(${t.id}, 'evening')">Tonight 6 PM</button>
+            <button type="button" class="snooze-btn" onclick="snoozeTask(${t.id}, 'tomorrow9')">Tomorrow 9 AM</button>
+            <button type="button" class="snooze-btn" onclick="snoozeTask(${t.id}, 'nextweek')">Next Week</button>
+            ${t.dueDate || t.remindAt ? `<button type="button" class="snooze-btn" onclick="snoozeTask(${t.id}, 'clear')">Clear Date</button>` : ''}
+          </div>
+          <div class="schedule-grid">
+            <input type="date" class="meta-input" id="edit-date-${t.id}" value="${esc(t.dueDate || '')}" />
+            <input type="time" class="meta-input" id="edit-time-${t.id}" value="${esc(t.dueTime || '')}" />
+            <select class="meta-input" id="edit-rep-${t.id}">
+              <option value="" ${!t.repeat ? 'selected' : ''}>No repeat</option>
+              <option value="daily" ${t.repeat === 'daily' ? 'selected' : ''}>↻ Daily</option>
+              <option value="weekdays" ${t.repeat === 'weekdays' ? 'selected' : ''}>↻ Weekdays</option>
+              <option value="weekly" ${t.repeat === 'weekly' ? 'selected' : ''}>↻ Weekly</option>
+              <option value="monthly" ${t.repeat === 'monthly' ? 'selected' : ''}>↻ Monthly</option>
+            </select>
+            <select class="meta-input" id="edit-prio-${t.id}">
+              <option value="" ${!priority ? 'selected' : ''}>No priority</option>
+              <option value="high" ${priority === 'high' ? 'selected' : ''}>🔴 High</option>
+              <option value="medium" ${priority === 'medium' ? 'selected' : ''}>🟡 Medium</option>
+              <option value="low" ${priority === 'low' ? 'selected' : ''}>🟢 Low</option>
+            </select>
+          </div>
+          <div class="panel-footer">
+            <button type="button" class="btn-secondary" onclick="toggleSchedulePanel(${t.id})">Cancel</button>
+            <button type="button" class="btn-save" onclick="saveTaskDetails(${t.id})">Save Changes</button>
+          </div>
+        </div>
+      `;
+    }
+
     let notePanel = '';
-    if (isOpen) {
-      notePanel = isEditing
-        ? `<div class="note-panel open">
-            <div class="note-label">Note</div>
+    if (isNoteOpen) {
+      notePanel = isNoteEditing
+        ? `<div class="sub-panel open">
+            <div class="panel-label">Note</div>
             <textarea id="nta-${t.id}" class="note-textarea" placeholder="Add details, links, context…" onkeydown="noteKey(event,${t.id})">${esc(t.note||'')}</textarea>
-            <div class="note-footer"><button class="btn-save" onclick="saveNote(${t.id})">Save &nbsp;⌘↵</button></div>
+            <div class="panel-footer"><button class="btn-save" onclick="saveNote(${t.id})">Save &nbsp;⌘↵</button></div>
            </div>`
-        : `<div class="note-panel open">
-            <div class="note-label">Note</div>
+        : `<div class="sub-panel open">
+            <div class="panel-label">Note</div>
             <div class="note-view">${linkify(t.note)}</div>
-            <div class="note-footer"><button class="btn-edit" onclick="editNote(${t.id})">Edit</button></div>
+            <div class="panel-footer"><button class="btn-secondary" onclick="editNote(${t.id})">Edit</button></div>
            </div>`;
     }
 
     return `
-      <div class="todo-item${t.done?' done':''}${pinned?' pinned':''}">
+      <div class="todo-item${t.done ? ' done' : ''}${pinned ? ' pinned' : ''}${isOverdue ? ' overdue' : ''}">
         <div class="todo-main">
-          <button class="check-btn${t.done?' checked':''}" onclick="toggle(${t.id})">
+          <button class="check-btn${t.done ? ' checked' : ''}" onclick="toggle(${t.id})" title="Mark complete">
             <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="1.5,5.5 4.5,8.5 9.5,2.5"/>
             </svg>
@@ -744,19 +1633,26 @@
               <span class="todo-text">${highlight(t.text)}</span>
             </div>
             <div class="todo-meta">
-              ${meta ? `<span>${meta}</span>` : ''}
+              ${dueBadge}
+              ${repeatBadge}
               ${tagChips}
               ${noteBadge}
+              ${meta ? `<span>${meta}</span>` : ''}
             </div>
           </div>
           <div class="todo-actions">
-            <button class="action-btn pin-btn${pinned?' active':''}" onclick="togglePin(${t.id})" title="${pinned?'Unpin':'Pin'}">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="${pinned?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <button class="action-btn${isSchedOpen ? ' active' : ''}" onclick="toggleSchedulePanel(${t.id})" title="Remind / Snooze / Edit">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </button>
+            <button class="action-btn${pinned ? ' active' : ''}" onclick="togglePin(${t.id})" title="${pinned ? 'Unpin' : 'Pin'}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="${pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                 <circle cx="12" cy="10" r="3"/>
               </svg>
             </button>
-            <button class="action-btn note-btn${isOpen?' active':''}" onclick="toggleNote(${t.id})" title="Note">
+            <button class="action-btn${isNoteOpen ? ' active' : ''}" onclick="toggleNote(${t.id})" title="Note">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                 <polyline points="14 2 14 8 20 8"/>
@@ -772,6 +1668,7 @@
             </button>
           </div>
         </div>
+        ${schedulePanel}
         ${notePanel}
       </div>`;
   }
@@ -779,63 +1676,162 @@
   function render() {
     const wrap = document.getElementById('list-wrap');
     const footer = document.getElementById('footer');
+    const today = todayLocalStr(0);
+
     const active = todos.filter(t => !t.done);
     const done = todos.filter(t => t.done);
     const total = todos.length;
     const pct = total === 0 ? 0 : Math.round((done.length / total) * 100);
 
+    const overdueAll = active.filter(t => (t.dueDate && t.dueDate < today) || (t.remindAt && t.remindAt < Date.now() && (!t.dueDate || t.dueDate <= today)));
+    const todayAll = active.filter(t => t.dueDate === today && !overdueAll.includes(t));
+    const upcomingAll = active.filter(t => t.dueDate && t.dueDate > today);
+    const focusExtrasAll = active.filter(t => !t.dueDate && !overdueAll.includes(t) && (t.pinned || t.priority === 'high'));
+    const unscheduledAll = active.filter(t => !t.dueDate && !overdueAll.includes(t) && !focusExtrasAll.includes(t));
+
+    // Update counts
     document.getElementById('stats-text').textContent = active.length + ' remaining';
     document.getElementById('progress-fill').style.width = pct + '%';
     document.getElementById('progress-label').textContent = pct + '%';
-    document.getElementById('footer-count').textContent = active.length + ' task' + (active.length !== 1 ? 's' : '') + ' left';
+    document.getElementById('footer-count').textContent = active.length + ' active task' + (active.length !== 1 ? 's' : '');
     footer.style.display = total > 0 ? 'flex' : 'none';
     document.querySelector('.clear-btn').style.visibility = done.length ? 'visible' : 'hidden';
 
-    // Render active tag filter chips
-    const atEl = document.getElementById('active-tags');
-    atEl.innerHTML = activeTagFilters.map(tag =>
-      `<span class="active-tag-chip" onclick="toggleTagFilter('${esc(tag)}')">
-        #${esc(tag)} <span style="opacity:0.6">×</span>
-       </span>`
+    const focusTotal = overdueAll.length + todayAll.length + focusExtrasAll.length;
+    document.getElementById('cnt-focus').textContent = focusTotal || active.length;
+    document.getElementById('cnt-all').textContent = active.length;
+    document.getElementById('cnt-today').textContent = todayAll.length;
+    document.getElementById('cnt-upcoming').textContent = upcomingAll.length;
+    const cntOverdueEl = document.getElementById('cnt-overdue');
+    cntOverdueEl.textContent = overdueAll.length;
+    cntOverdueEl.style.display = overdueAll.length ? 'inline-block' : 'none';
+
+    // Update Daily Focus Banner
+    const banner = document.getElementById('focus-banner');
+    const focusTitle = document.getElementById('focus-title');
+    const focusSub = document.getElementById('focus-sub');
+    const reschedBtn = document.getElementById('focus-reschedule-btn');
+
+    if (active.length > 0) {
+      banner.classList.add('visible');
+      banner.classList.toggle('urgent', overdueAll.length > 0);
+      reschedBtn.style.display = overdueAll.length > 0 ? 'inline-block' : 'none';
+
+      if (overdueAll.length > 0) {
+        focusTitle.textContent = `⚠️ You have ${overdueAll.length} overdue task${overdueAll.length > 1 ? 's' : ''}${todayAll.length ? ` and ${todayAll.length} due today` : ''}`;
+        focusSub.textContent = `Reschedule them to today with one click, or email yourself a fresh checklist.`;
+      } else if (todayAll.length > 0) {
+        focusTitle.textContent = `☀️ Today's Focus: ${todayAll.length} task${todayAll.length > 1 ? 's' : ''} scheduled for today`;
+        focusSub.textContent = focusExtrasAll.length ? `Plus ${focusExtrasAll.length} pinned / high-priority item${focusExtrasAll.length > 1 ? 's' : ''}.` : `Stay on track — automatic reminders go to ${reminderSettings.email}.`;
+      } else {
+        focusTitle.textContent = `📋 ${active.length} active task${active.length > 1 ? 's' : ''} in your backlog`;
+        focusSub.textContent = `Add a due date or click the clock icon on any task so you get reminded on time.`;
+      }
+    } else {
+      banner.classList.remove('visible');
+    }
+
+    // Active tag filter chips
+    document.getElementById('active-tags').innerHTML = activeTagFilters.map(tag =>
+      `<span class="active-tag-chip" onclick="toggleTagFilter('${esc(tag)}')">#${esc(tag)} <span style="opacity:0.6">×</span></span>`
     ).join('');
 
-    // Apply filters
-    let visible = todos;
-    if (filter === 'active') visible = active;
-    if (filter === 'done') visible = done;
+    // Filter items by search + tag
+    const filterFn = t => matchesSearch(t) && matchesTags(t);
 
-    // Apply search + tag filters
-    visible = visible.filter(t => matchesSearch(t) && matchesTags(t));
-
-    // Sort: pinned first (within active), then by created
-    const pinnedItems = visible.filter(t => t.pinned && !t.done);
-    const activeItems = visible.filter(t => !t.done && !t.pinned);
-    const doneItems   = visible.filter(t => t.done);
-
-    if (!visible.length) {
-      const isFiltered = searchQuery || activeTagFilters.length;
-      wrap.innerHTML = `<div class="empty">
-        <span class="empty-icon">${isFiltered ? '🔍' : '✦'}</span>
-        <p>${isFiltered ? 'No tasks match your search.' : filter === 'done' ? 'Nothing completed yet.' : filter === 'active' ? 'All caught up!' : 'Nothing here yet. Add your first task above.'}</p>
-      </div>`;
+    if (filter === 'done') {
+      const items = done.filter(filterFn);
+      if (!items.length) {
+        wrap.innerHTML = `<div class="empty"><span class="empty-icon">✦</span><p>Nothing completed yet.</p></div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="section-label">Completed</div><div class="todo-list">${items.map(itemHtml).join('')}</div>`;
       return;
     }
 
+    if (filter === 'today') {
+      const items = sortTasks([...overdueAll, ...todayAll].filter(filterFn));
+      if (!items.length) {
+        wrap.innerHTML = `<div class="empty"><span class="empty-icon">☀️</span><p>Nothing due today! Enjoy your day or pick something from Backlog.</p></div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="section-label today-label">Due Today &amp; Overdue</div><div class="todo-list">${items.map(itemHtml).join('')}</div>`;
+      return;
+    }
+
+    if (filter === 'overdue') {
+      const items = sortTasks(overdueAll.filter(filterFn));
+      if (!items.length) {
+        wrap.innerHTML = `<div class="empty"><span class="empty-icon">🎉</span><p>Zero overdue tasks — you're all caught up!</p></div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="section-label overdue-label">Overdue</div><div class="todo-list">${items.map(itemHtml).join('')}</div>`;
+      return;
+    }
+
+    if (filter === 'upcoming') {
+      const items = sortTasks(upcomingAll.filter(filterFn));
+      if (!items.length) {
+        wrap.innerHTML = `<div class="empty"><span class="empty-icon">🗓️</span><p>No upcoming scheduled tasks yet.</p></div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="section-label">Upcoming</div><div class="todo-list">${items.map(itemHtml).join('')}</div>`;
+      return;
+    }
+
+    // 'focus' or 'all'
+    const overdue = sortTasks(overdueAll.filter(filterFn));
+    const dueToday = sortTasks(todayAll.filter(filterFn));
+    const focusExtras = sortTasks(focusExtrasAll.filter(filterFn));
+    const upcoming = sortTasks(upcomingAll.filter(filterFn));
+    const backlog = sortTasks(unscheduledAll.filter(filterFn));
+    const completed = done.filter(filterFn);
+
     let html = '';
 
-    if (pinnedItems.length) {
-      html += `<div class="section-label">Pinned</div>`;
-      html += `<div class="todo-list">` + pinnedItems.map(itemHtml).join('') + `</div>`;
+    if (overdue.length) {
+      html += `<div class="section-label overdue-label">🔴 Overdue (${overdue.length})</div>`;
+      html += `<div class="todo-list">${overdue.map(itemHtml).join('')}</div>`;
+    }
+    if (dueToday.length) {
+      html += `<div class="section-label today-label">☀️ Due Today (${dueToday.length})</div>`;
+      html += `<div class="todo-list">${dueToday.map(itemHtml).join('')}</div>`;
+    }
+    if (focusExtras.length) {
+      html += `<div class="section-label">📌 Pinned &amp; High Priority (${focusExtras.length})</div>`;
+      html += `<div class="todo-list">${focusExtras.map(itemHtml).join('')}</div>`;
     }
 
-    if (activeItems.length) {
-      if (pinnedItems.length || (filter === 'all' && doneItems.length)) html += `<div class="section-label">Active</div>`;
-      html += `<div class="todo-list">` + activeItems.map(itemHtml).join('') + `</div>`;
+    if (filter === 'focus') {
+      // If nothing is urgent/today/pinned, still show backlog so the user never sees a blank list when they have tasks!
+      const rest = [...upcoming, ...backlog];
+      if (rest.length) {
+        html += `<div class="section-label">Next Up / Backlog (${rest.length})</div>`;
+        html += `<div class="todo-list">${rest.map(itemHtml).join('')}</div>`;
+      }
+    } else {
+      // 'all' view
+      if (upcoming.length) {
+        html += `<div class="section-label">🗓️ Upcoming (${upcoming.length})</div>`;
+        html += `<div class="todo-list">${upcoming.map(itemHtml).join('')}</div>`;
+      }
+      if (backlog.length) {
+        html += `<div class="section-label">Inbox / Unscheduled (${backlog.length})</div>`;
+        html += `<div class="todo-list">${backlog.map(itemHtml).join('')}</div>`;
+      }
+      if (completed.length) {
+        html += `<div class="section-label">Completed (${completed.length})</div>`;
+        html += `<div class="todo-list">${completed.map(itemHtml).join('')}</div>`;
+      }
     }
 
-    if (doneItems.length) {
-      if (filter === 'all' && (activeItems.length || pinnedItems.length)) html += `<div class="section-label">Completed</div>`;
-      html += `<div class="todo-list">` + doneItems.map(itemHtml).join('') + `</div>`;
+    if (!html) {
+      const isFiltered = searchQuery || activeTagFilters.length;
+      wrap.innerHTML = `<div class="empty">
+        <span class="empty-icon">${isFiltered ? '🔍' : '✦'}</span>
+        <p>${isFiltered ? 'No tasks match your search.' : 'Nothing here yet. Add your first task above!'}</p>
+      </div>`;
+      return;
     }
 
     wrap.innerHTML = html;
