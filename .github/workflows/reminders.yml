@@ -19,16 +19,37 @@ jobs:
         env:
           APP_URL: ${{ vars.APP_URL || 'https://my-tasks-8s3.pages.dev' }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           MODE: ${{ github.event.inputs.mode || 'cron' }}
         run: |
           echo "Checking reminders on ${APP_URL}/api/remind (mode=${MODE})..."
+
+          AUTH_ARGS=()
           if [ -n "$CRON_SECRET" ]; then
-            curl -fsSL -X POST "${APP_URL}/api/remind" \
-              -H "Authorization: Bearer ${CRON_SECRET}" \
-              -H "Content-Type: application/json" \
-              -d "{\"mode\":\"${MODE}\"}"
-          else
-            curl -fsSL -X POST "${APP_URL}/api/remind" \
-              -H "Content-Type: application/json" \
-              -d "{\"mode\":\"${MODE}\"}"
+            AUTH_ARGS+=(-H "Authorization: Bearer ${CRON_SECRET}")
+          fi
+          if [ -n "$CF_ACCESS_CLIENT_ID" ] && [ -n "$CF_ACCESS_CLIENT_SECRET" ]; then
+            AUTH_ARGS+=(-H "CF-Access-Client-Id: ${CF_ACCESS_CLIENT_ID}")
+            AUTH_ARGS+=(-H "CF-Access-Client-Secret: ${CF_ACCESS_CLIENT_SECRET}")
+          fi
+
+          HTTP_CODE=$(curl -sS -o /tmp/resp.txt -D /tmp/headers.txt -w "%{http_code}" \
+            -X POST "${APP_URL}/api/remind" \
+            "${AUTH_ARGS[@]}" \
+            -H "Content-Type: application/json" \
+            -d "{\"mode\":\"${MODE}\"}")
+
+          if [ "$HTTP_CODE" = "302" ] || grep -qi "cloudflareaccess.com" /tmp/headers.txt; then
+            echo "::error::Blocked by Cloudflare Access login redirect (peeyushrao.cloudflareaccess.com). Add a Bypass policy for /api/remind in Cloudflare Zero Trust (or configure CF_ACCESS_CLIENT_ID & CF_ACCESS_CLIENT_SECRET secrets)."
+            grep -i "^Location:" /tmp/headers.txt || true
+            exit 1
+          fi
+
+          cat /tmp/resp.txt
+          echo ""
+
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            echo "::error::/api/remind returned HTTP ${HTTP_CODE}"
+            exit 1
           fi
